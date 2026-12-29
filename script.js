@@ -53,8 +53,9 @@
 
     if (payload._gotcha) return;
 
-    if (!payload.name || (!payload.phone && !payload.contact)) {
-      alert('Заполните имя и контактные данные');
+    if (btn.disabled) return;
+    if (!payload.name.trim() || !/^7[0-9]{10}$/.test(payload.phone.replace(/\D/g,''))) {
+      alert('Укажите имя и полный номер телефона с кодом +7.');
       return;
     }
 
@@ -67,12 +68,12 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      if (!resp.ok || (await resp.json()).ok !== true) throw new Error('Не получено подтверждение доставки');
       btn.textContent = 'Заявка отправлена ✓';
       form.reset();
     } catch (err) {
       console.error(err);
-      btn.textContent = 'Ошибка, попробуйте ещё раз';
+      btn.textContent = 'Доставка не подтверждена';
     } finally {
       setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
     }

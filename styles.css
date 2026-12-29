@@ -227,3 +227,16 @@ img { max-width: 100%; display: block; }
 @media (max-width: 380px) {
   .logo span { display: none; }
 }
+
+.notice {background:var(--navy);color:white;font-size:clamp(16px,1.55vw,21px);line-height:1.55;padding:26px 0;border-top:4px solid var(--gold-light)}
+.prepare-link,.address-link {display:inline-block;text-decoration:underline;text-underline-offset:4px;font-weight:600;margin-top:16px}
+.address-link {color:white}
+.meeting {background:var(--bg-alt);padding:56px 0;scroll-margin-top:80px;text-align:center}
+.meeting ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:0 auto 30px;padding:0;list-style:none;counter-reset:tip;text-align:left}
+.meeting li {border-top:1px solid var(--gold);padding-top:16px;counter-increment:tip}
+.meeting li::before {content:counter(tip,decimal-leading-zero);font:700 20px var(--font-head);color:#785217}
+.meeting h3 {margin:9px 0;font-size:20px}
+.meeting p {line-height:1.6}
+.meeting .section-sub {margin:0 auto 30px}
+@media(max-width:800px){.meeting ol{grid-template-columns:1fr;gap:22px}.meeting{padding:38px 0}}
+@media(max-width:420px){.container{padding-inline:16px}.logo{font-size:17px}.hero h1{font-size:30px}.service__tag{white-space:normal}}
