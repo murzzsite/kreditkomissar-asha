@@ -17,11 +17,12 @@
   const nav = document.getElementById('nav');
   burger?.addEventListener('click', () => {
     burger.classList.toggle('is-open');
-    nav.classList.toggle('is-open');
+    burger.setAttribute('aria-expanded', String(nav.classList.toggle('is-open')));
   });
   nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     burger.classList.remove('is-open');
     nav.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
   }));
 
   // Phone mask
